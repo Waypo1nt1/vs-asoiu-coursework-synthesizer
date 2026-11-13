@@ -1,0 +1,15 @@
+# Simulation outputs
+sim/
+*.vvp
+*.vcd
+*.fst
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+sim_build/
+results.xml
+
+# Office temp files
+~$*

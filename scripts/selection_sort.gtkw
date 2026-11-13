@@ -1,0 +1,28 @@
+[*] GTKWave save file: key signals of the selection sort run
+[dumpfile] "sim/selection_sort.vcd"
+[timestart] 0
+@28
+tb_selection_sort.clk
+tb_selection_sort.rst
+@24
+tb_selection_sort.dut.u_cpu.u_cu.state[1:0]
+@22
+tb_selection_sort.dut.u_cpu.u_pc.pc[11:0]
+tb_selection_sort.dut.u_cpu.ir[15:0]
+@24
+tb_selection_sort.dut.u_cpu.a_reg[15:0]
+tb_selection_sort.dut.u_cpu.b_reg[15:0]
+@28
+tb_selection_sort.dut.u_cpu.fz
+tb_selection_sort.dut.u_cpu.fc
+tb_selection_sort.dut.u_cpu.fs
+tb_selection_sort.dut.u_cpu.fo
+tb_selection_sort.dut.u_cpu.rf_we
+@22
+tb_selection_sort.dut.u_cpu.dmem_addr[15:0]
+@28
+tb_selection_sort.dut.u_cpu.dmem_we
+@24
+tb_selection_sort.dut.u_cpu.dmem_wdata[15:0]
+@28
+tb_selection_sort.halted
