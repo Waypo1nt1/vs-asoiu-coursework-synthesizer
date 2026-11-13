@@ -52,7 +52,8 @@ module tb_selection_sort;
             $write(" %0d", $signed(dut.u_mem.u_ram.mem[i]));
         $write("\n");
 
-        #25 rst = 1'b0;
+        repeat (2) @(posedge clk);
+        @(negedge clk) rst = 1'b0;     // снятие сброса между фронтами (без гонки)
 
         cycles = 0;
         while (!halted && cycles < MAX_CYCLES) begin
