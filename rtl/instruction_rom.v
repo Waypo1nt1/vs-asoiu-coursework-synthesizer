@@ -21,8 +21,10 @@ module instruction_rom #(
     initial begin
         for (i = 0; i < (1<<AW); i = i + 1)
             mem[i] = 16'h0000;
-        if (INIT_BIN) $readmemb(INIT_FILE, mem);
-        else          $readmemh(INIT_FILE, mem);
+        if (INIT_FILE != "") begin   // пустое имя - ROM заполняет тестбенч
+            if (INIT_BIN) $readmemb(INIT_FILE, mem);
+            else          $readmemh(INIT_FILE, mem);
+        end
     end
 
     assign data = mem[addr];

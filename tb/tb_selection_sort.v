@@ -56,7 +56,7 @@ module tb_selection_sort;
 
         cycles = 0;
         while (!halted && cycles < MAX_CYCLES) begin
-            @(posedge clk);
+            @(posedge clk); #1;                // #1: дать регистрам обновиться
             cycles = cycles + 1;
         end
         #1;
@@ -80,7 +80,7 @@ module tb_selection_sort;
             end
         end
 
-        $display("Cycles until HALT: %0d (instructions ~%0d, CPI = 3)", cycles, cycles / 3);
+        $display("Cycles until HALT: %0d (instructions: %0d, CPI = 3)", cycles, cycles / 3);
         if (errors == 0) $display("RESULT: PASS");
         else             $display("RESULT: FAIL (%0d errors)", errors);
         $finish;
