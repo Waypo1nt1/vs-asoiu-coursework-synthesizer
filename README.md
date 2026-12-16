@@ -42,6 +42,7 @@ rtl/        Verilog-модули (alu, register_file, control_unit, program_coun
             instruction_rom, data_ram, memory_top, mmio_decoder, gpio, timer, pwm_tone, soc_top)
 tb/         тестбенчи
 programs/   программы (ассемблер, машинный код, данные)
+firmware/   готовые HEX-образы ПЗУ команд
 tools/      ассемблер на Python
 tests/      тесты ассемблера и консольного режима
 scripts/    скрипты запуска симуляции
@@ -61,6 +62,19 @@ scripts/    скрипты запуска симуляции
 .\scripts\run_water_level.ps1 -Interactive -Wave # после выхода открыть диаграмму сеанса
 .\scripts\run_synthesizer.ps1                    # цифровой синтезатор с живым звуком
 ```
+
+## Готовые прошивки
+
+| Программа | Образ ПЗУ |
+|---|---|
+| Сортировка выбором, ручной машинный код | [selection_sort.bin](programs/grade3_selection_sort/selection_sort.bin) |
+| Сортировка выбором, результат работы ассемблера | [selection_sort.hex](firmware/selection_sort.hex) |
+| Контроллер уровня воды | [water_level.hex](firmware/water_level.hex) |
+| Цифровой синтезатор | [synthesizer.hex](firmware/synthesizer.hex) |
+
+HEX-образы содержат по 4096 слов для `$readmemh`. Скрипты запуска и тесты собирают прошивки
+из `.asm` в папку `sim/`. Входной массив для сортировки хранится в
+[data.bin](programs/grade3_selection_sort/data.bin).
 
 ## Ассемблер
 
