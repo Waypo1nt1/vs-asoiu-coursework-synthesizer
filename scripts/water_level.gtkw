@@ -1,0 +1,19 @@
+[*] GTKWave save file: sensors, actuators and memory-mapped I/O
+[dumpfile] "sim/water_level.vcd"
+[timestart] 0
+@28
+tb_water_level.rst
+@22
+tb_water_level.gpio_in[15:0]
+tb_water_level.gpio_out[15:0]
+@28
+tb_water_level.pump
+tb_water_level.inlet
+tb_water_level.drain
+tb_water_level.fault
+tb_water_level.dut.dmem_re
+tb_water_level.dut.dmem_we
+@22
+tb_water_level.dut.dmem_addr[15:0]
+tb_water_level.dut.dmem_rdata[15:0]
+tb_water_level.dut.dmem_wdata[15:0]

@@ -9,10 +9,16 @@
 `timescale 1ns / 1ps
 
 module tb_selection_sort;
+`ifdef ASSEMBLED_SORT
+    parameter ROM_FILE = "sim/selection_sort.hex";
+    parameter ROM_BIN  = 0;
+    parameter VCD_FILE = "sim/selection_sort_asm.vcd";
+`else
     parameter ROM_FILE = "programs/grade3_selection_sort/selection_sort.bin";
     parameter ROM_BIN  = 1;
-    parameter RAM_FILE = "programs/grade3_selection_sort/data.bin";
     parameter VCD_FILE = "sim/selection_sort.vcd";
+`endif
+    parameter RAM_FILE = "programs/grade3_selection_sort/data.bin";
     parameter N        = 10;
     parameter MAX_CYCLES = 20000;
 
