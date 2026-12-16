@@ -85,7 +85,7 @@ module soc_top #(
     end
 
     // ---- Дешифратор адреса -----------------------------------------------
-    mmio_decoder #(.W(W)) u_dec (
+    mmio_decoder #(.W(W), .RAM_AW(RAM_AW)) u_dec (
         .addr(dmem_addr), .we(dmem_we),
         .we_ram(we_ram), .we_gpio(we_gpio), .we_pwm(we_pwm),
         .ram_rdata(ram_rdata),

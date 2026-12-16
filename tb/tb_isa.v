@@ -9,7 +9,7 @@
 //   3. Недопустимые funct АЛУ, MOV не меняет флаги, CMP не пишет результат
 //   4. Все 13 условий ветвления (+3 недопустимых) на наборе пар операндов
 //   5. JMP, CALL/JR, LOOP (счёт, выход, флаги не меняются)
-//   6. LOAD/STORE с базой и смещением
+//   6. LOAD/STORE с базой и смещением, границы RAM и защита от зеркалирования
 //   7. MMIO: GPIO, KEYS, TIMER, PWM_DIV, защита RAM, неотображённые адреса
 //   8. FREQ_GEN: делитель и реальная частота на выходе pwm_out
 //   9. Зарезервированные opcode = NOP, HALT замораживает PC, CPI = 3
@@ -390,6 +390,40 @@ module tb_isa;
         expect(R(5), 16'h55, "LOAD off 15");
         expect(R(7), 16'h66, "LOAD last cell");
         expect(R(8), 16'h00, "LOAD empty cell");
+
+        test_name = "Unmapped data addresses";
+        clear_ram;
+        clear_prog;
+        li(1, 16'h03FF);
+        li(2, 16'h07FF);
+        li(3, 16'hFEFF);
+        li(4, 16'h02FF);
+        li(5, 16'hA001);
+        li(6, 16'hB002);
+        li(7, 16'hC003);
+        li(8, 16'hDEAD);
+        emit(STORE(5, 0, 0));       // контрольное слово по 0x0000
+        emit(STORE(6, 1, 0));       // контрольное слово по 0x03FF
+        emit(STORE(7, 4, 0));       // контрольное слово по 0x02FF
+        emit(STORE(8, 1, 1));       // 0x03FF + 1 = 0x0400
+        emit(STORE(8, 2, 0));       // 0x07FF, те же младшие биты, что у 0x03FF
+        emit(STORE(8, 3, 0));       // 0xFEFF, непосредственно перед MMIO
+        emit(LOAD(9, 1, 1));
+        emit(LOAD(10, 2, 0));
+        emit(LOAD(11, 3, 0));
+        emit(LOAD(12, 0, 0));
+        emit(LOAD(13, 1, 0));
+        emit(LOAD(14, 4, 0));
+        emit(HALT);
+        run_prog(200);
+        expect(R(9),  16'h0000, "read 0x0400 returns zero");
+        expect(R(10), 16'h0000, "read 0x07FF returns zero");
+        expect(R(11), 16'h0000, "read 0xFEFF returns zero");
+        expect(R(12), 16'hA001, "0x0400 does not overwrite 0x0000");
+        expect(R(13), 16'hB002, "0x07FF does not overwrite 0x03FF");
+        expect(R(14), 16'hC003, "0xFEFF does not overwrite 0x02FF");
+        expect(gpio_out, 16'h0000, "unmapped writes do not affect GPIO");
+        expect(pwm_div, 16'h0000, "unmapped writes do not affect PWM");
 
         // ============ 7. MMIO =============
         test_name = "MMIO";
