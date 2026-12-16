@@ -13,6 +13,7 @@ python tools/assembler.py programs/grade3_selection_sort/selection_sort.asm -o s
 if ($LASTEXITCODE -ne 0) { throw "Selection sort assembly failed" }
 python tools/assembler.py programs/grade4_water_level/water_level.asm -o sim/water_level.hex
 if ($LASTEXITCODE -ne 0) { throw "Controller assembly failed" }
+& "$PSScriptRoot/run_synthesizer.ps1" -BuildOnly
 
 $rtl = (Get-ChildItem rtl\*.v).FullName
 $tests = @(
@@ -23,7 +24,8 @@ $tests = @(
     @{ Name = "Selection sort";   Top = "tb_selection_sort"; Files = $rtl },
     @{ Name = "Assembled sort";   Top = "tb_selection_sort"; Files = $rtl
        Output = "tb_selection_sort_asm"; Options = @("-DASSEMBLED_SORT") },
-    @{ Name = "Water controller"; Top = "tb_water_level"; Files = $rtl }
+    @{ Name = "Water controller"; Top = "tb_water_level"; Files = $rtl },
+    @{ Name = "Synthesizer";       Top = "tb_synthesizer"; Files = $rtl }
 )
 
 $failed = 0
@@ -54,6 +56,8 @@ foreach ($t in $tests) {
 
 if ($failed -eq 0) {
     python tests/check_water_demo.py sim/tb_water_level.vvp
+    if ($LASTEXITCODE -ne 0) { $failed++ }
+    python -m tests.check_synthesizer_bridge sim/synthesizer_bridge.vvp
     if ($LASTEXITCODE -ne 0) { $failed++ }
 }
 
